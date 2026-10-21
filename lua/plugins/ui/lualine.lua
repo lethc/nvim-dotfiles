@@ -117,57 +117,20 @@ return {
 				end
 			end
 
-			local theme = {
-				normal = {
-					a = { bg = "None" },
-					-- a = { bg = "None", gui = "bold" },
-					b = { bg = "None" },
-					c = { bg = "None" },
-					x = { bg = "None" },
-					y = { bg = "None" },
-					z = { bg = "None" },
-				},
-				insert = {
-					a = { bg = "None" },
-					b = { bg = "None" },
-					c = { bg = "None" },
-					x = { bg = "None" },
-					y = { bg = "None" },
-					z = { bg = "None" },
-				},
-				visual = {
-					a = { bg = "None" },
-					b = { bg = "None" },
-					c = { bg = "None" },
-					x = { bg = "None" },
-					y = { bg = "None" },
-					z = { bg = "None" },
-				},
-				replace = {
-					a = { bg = "None" },
-					b = { bg = "None" },
-					c = { bg = "None" },
-					x = { bg = "None" },
-					y = { bg = "None" },
-					z = { bg = "None" },
-				},
-				command = {
-					a = { bg = "None" },
-					b = { bg = "None" },
-					c = { bg = "None" },
-					x = { bg = "None" },
-					y = { bg = "None" },
-					z = { bg = "None" },
-				},
-				inactive = {
-					a = { bg = "None", gui = "bold" },
-					b = { bg = "None", gui = "bold" },
-					c = { bg = "None", gui = "bold" },
-					x = { bg = "None", gui = "bold" },
-					y = { bg = "None", gui = "bold" },
-					z = { bg = "None", gui = "bold" },
-				},
-			}
+			-- lualine reevaluates this function on ColorScheme, including live changes.
+			local function theme()
+				if vim.g.colors_name == "canon-desktop" then
+					return require("canon-desktop").lualine_theme()
+				end
+				return "auto"
+			end
+			local function theme_color(key, group)
+				if vim.g.colors_name == "canon-desktop" then
+					return require("canon-desktop").current().colors[key]
+				end
+				local color = vim.api.nvim_get_hl(0, { name = group, link = false }).fg
+				return color and string.format("#%06x", color) or nil
+			end
 
 			lualine.setup({
 				options = {
@@ -217,9 +180,9 @@ return {
 							mode = 0,
 							show_modified_status = true, -- Shows a symbol next to the tab name if the file has been modified.
 							tabs_color = {
-								active = {
-									fg = "#BF616A",
-								},
+								active = function()
+									return { fg = theme_color("accent", "Title") }
+								end,
 								inactive = "",
 							},
 							-- separator = { left = "", right = "" },
@@ -278,9 +241,9 @@ return {
 							end,
 							color = function()
 								if vim.bo.modified then
-									return { bg = "", fg = "#e06c75" } -- Red background when buffer is modified
+									return { fg = theme_color("red", "DiagnosticError") }
 								else
-									return { bg = "", fg = nil } -- Default colors
+									return { fg = theme_color("text", "Normal") }
 								end
 							end,
 						},
