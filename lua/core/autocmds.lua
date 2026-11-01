@@ -1,3 +1,6 @@
+-- Reapply neutral indentation hints after every colorscheme/palette refresh.
+require("config.indent-highlights").setup()
+
 local augroup = vim.api.nvim_create_augroup
 local autocmd = vim.api.nvim_create_autocmd
 
