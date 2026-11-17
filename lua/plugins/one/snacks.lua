@@ -287,6 +287,18 @@ return {
 					.option("background", { off = "light", on = "dark", name = "Dark Background" })
 					:map("<leader>Ub")
 				Snacks.toggle.inlay_hints():map("<leader>Uh")
+				Snacks.toggle
+					.new({
+						id = "minimal_gutter",
+						name = "Minimal Gutter (no numbers / folds)",
+						get = function()
+							return require("config.gutter").is_minimal()
+						end,
+						set = function(state)
+							require("config.gutter").set(state)
+						end,
+					})
+					:map("<leader>Ug")
 			end,
 		})
 	end,
