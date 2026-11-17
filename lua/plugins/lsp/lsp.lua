@@ -42,18 +42,20 @@ return {
                 severity_sort = true,
                 underline = true,
                 update_in_insert = false,
-                virtual_text = {
-                    prefix = "",
-                    spacing = 2,
-                    source = "if_many",
-                },
+                -- Message text is hidden inline; only the colored sign icon is shown in the
+                -- statuscol (right after the line numbers). The message is shown in the float
+                -- opened by <leader>lj / <leader>lk (see which-key.lua).
+                virtual_text = false,
                 signs = {
                     text = {
-                        [vim.diagnostic.severity.ERROR] = " ",
-                        [vim.diagnostic.severity.WARN] = " ",
-                        [vim.diagnostic.severity.HINT] = " ",
-                        [vim.diagnostic.severity.INFO] = " ",
+                        -- Glyphs come from config/icons.lua (error/warn/hint/info)
+                        [vim.diagnostic.severity.ERROR] = require("config.icons").diagnostics.error,
+                        [vim.diagnostic.severity.WARN] = require("config.icons").diagnostics.warn,
+                        [vim.diagnostic.severity.HINT] = require("config.icons").diagnostics.hint,
+                        [vim.diagnostic.severity.INFO] = require("config.icons").diagnostics.info,
                     },
+                    -- Color of each icon follows DiagnosticSignError/Warn/Hint/Info
+                    -- (red / yellow / purple / yellow in the current colorscheme).
                 },
                 float = {
                     border = "rounded",
