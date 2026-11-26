@@ -1,5 +1,17 @@
--- vim.cmd([[ hi! CursorLineBG guibg=#61afef guifg=#1e222a ]])
-vim.cmd([[ hi! CursorLineBG guibg=#d4b87a guifg=#1e222a ]])
+-- CursorLineBG is the highlight nvim-cmp uses for the selected completion item (see
+-- winhighlight in plugins/lsp/cmp.lua). It follows the active colorscheme: it is linked to the
+-- theme's own selection colors (PmenuSel, or Visual if the theme does not define it) and is
+-- re-applied on every ColorScheme event, because :colorscheme clears user-defined highlights.
+local function apply_completion_selection()
+	local defined = next(vim.api.nvim_get_hl(0, { name = "PmenuSel", link = false })) ~= nil
+	vim.api.nvim_set_hl(0, "CursorLineBG", { link = defined and "PmenuSel" or "Visual" })
+end
+vim.api.nvim_create_autocmd("ColorScheme", {
+	group = vim.api.nvim_create_augroup("CompletionSelectionColor", { clear = true }),
+	desc = "Make the completion selection color follow the colorscheme",
+	callback = apply_completion_selection,
+})
+apply_completion_selection()
 
 -- Load keymaps after plugins are set up
 local ok_keymaps, err_keymaps = pcall(require, "config.keymaps")
