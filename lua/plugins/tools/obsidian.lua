@@ -30,6 +30,20 @@ return {
 				-- mappings = {},
 				frontmatter = {
 					enabled = true,
+					-- `created`: la fecha de creación de la nota, que Inkwell usa para ordenar las líneas de tiempo.
+					-- Se escribe UNA sola vez, en el primer guardado (el archivo aún no existe o está vacío): cubre las
+					-- notas de <leader>m1 y las creadas desde fuera con la plantilla automática. A las notas que ya
+					-- existen no se les pone la fecha de hoy (sería mentira).
+					func = function(note)
+						local out = require("obsidian.builtin").frontmatter(note)
+						if out.created == nil and note.path ~= nil then
+							local stat = vim.uv.fs_stat(tostring(note.path))
+							if stat == nil or stat.size == 0 then
+								out.created = os.date("%Y-%m-%dT%H:%M:%S")
+							end
+						end
+						return out
+					end,
 				},
 				templates = {
 					subdir = "Templates",
