@@ -45,6 +45,13 @@ require("lazy").setup({
 	-- 	lazy = true,
 	-- },
 
+	-- Plugins marked dev = true load from a local checkout here when it exists (for plugins
+	-- developed alongside this config); otherwise lazy installs them from git as usual.
+	dev = {
+		path = "~/Projects/App-Productivity",
+		fallback = true,
+	},
+
 	install = {
 		missing = true,
 		colorscheme = { "habamax" },

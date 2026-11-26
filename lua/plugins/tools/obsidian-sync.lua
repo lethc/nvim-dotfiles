@@ -1,20 +1,22 @@
--- Local obsidian-sync.nvim (markdown-editor-new):
+-- obsidian-sync.nvim (github.com/lethc/obsidian-sync.nvim):
 --   * Obsidian (reading view, with images) follows the Neovim cursor.
---   * <leader>nt opens the TickTick menu for the current note: create a task (title from an alias or the
---     file name), bind to an existing one, complete, pull changes. Needs a token: the menu offers to set it.
---   * <leader>nf opens the Flashcards menu: generate flashcards from the note with an OpenRouter model (asks how
---     many and, optionally, on which topic; sends the note's images to vision models; code notes get code-style
---     cards), review them and save the chosen ones in the note's "## Flashcards" section. The menu can also pick a
---     random free model. Needs an OpenRouter key and a model: the menu offers to set both the first time.
--- Only acts on Markdown files inside a vault (a folder with .obsidian).
--- Commands: :ObsidianSync status|on|off|now|autosave,  :TickTick [create|bind|complete|pull|open|token|status]
---           and :Flashcards [generate|model|random|settings|key|status]
+--   * <leader>nt opens the TickTick menu for the current note: create a task, bind to an existing one,
+--     complete, pull changes. Needs a token: the menu offers to set it.
+--   * <leader>nf opens the Flashcards menu: generate flashcards from the note with the AI provider you choose,
+--     review them and save the chosen ones in the note's "## Flashcards" section.
+--   * :Relations and :Diagram show how the note relates to others.
+-- Only acts on Markdown files inside a vault (a folder with .obsidian). Needs Node.js for TickTick, flashcards
+-- and relations; the CLI ships bundled with the plugin.
+-- Where it lives: lazy uses the local checkout in dev.path (see init.lua) when it exists, so edits there apply
+-- on restart; otherwise it clones the repository into its own plugin folder (stdpath("data")/lazy).
+-- Commands: :ObsidianSync status|on|off|now|autosave,  :TickTick [create|bind|complete|pull|open|token|status],
+--           :Flashcards [generate|provider|model|random|anki|settings|key|endpoint|status], :Relations, :Diagram
 return {
-  dir = vim.fn.expand("~/Projects/App-Productivity/markdown-editor-new/neovim"),
-  name = "obsidian-sync.nvim",
+  "lethc/obsidian-sync.nvim",
+  dev = true,
   main = "obsidian_sync",
   ft = "markdown",
-  cmd = { "ObsidianSync", "TickTick", "Flashcards" },
+  cmd = { "ObsidianSync", "TickTick", "Flashcards", "Relations", "Diagram" },
   keys = {
     {
       "<leader>nt",
