@@ -300,8 +300,17 @@ return {
                 vim.lsp.config(server, cfg)
             end
 
+            -- C / C++
+            vim.lsp.config("clangd", {
+                cmd = { "clangd" },
+                filetypes = { "c", "cpp" },
+                root_markers = { "compile_commands.json", "compile_flags.txt", ".clangd", ".git" },
+                workspace_required = false,
+            })
+
             -- ── Enable all servers ──────────────────────────────────────────────────
             vim.lsp.enable({
+                "clangd",
                 "emmet_ls",
                 "ts_ls",
                 "pyright",
