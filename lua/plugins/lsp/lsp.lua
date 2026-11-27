@@ -62,6 +62,8 @@ return {
                     source = "always",
                 },
             })
+            -- One sign per line (most severe icon + superscript count), see config/diagnostic-signs.lua
+            require("config.diagnostic-signs").setup()
 
             -- LSP UI overrides (rounded borders)
             vim.lsp.handlers["textDocument/hover"] = function(err, result, ctx, config)
