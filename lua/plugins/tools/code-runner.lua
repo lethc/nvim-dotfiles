@@ -95,6 +95,20 @@ return {
                 -- Maven projects
                 ["pom.xml"] = "mvn exec:java",
             },
+            -- NOTE: `project` above expects project *paths* as keys, so those file-name entries are
+            -- never matched. Project detection by file name is done with `root_markers` (checked
+            -- upward from the current file, first match wins). Same as the plugin defaults except
+            -- Makefile projects run `make run` instead of `make` (which only runs the first target).
+            root_markers = {
+                { "pom.xml", "mvn compile exec:java" },
+                { "build.gradle", "./gradlew run" },
+                { "Cargo.toml", "cargo run" },
+                { "go.mod", "go run ." },
+                { "package.json", "npm start" },
+                { "Makefile", "make run" },
+                { "makefile", "make run" },
+                { "CMakeLists.txt", "cmake -B build && cmake --build build" },
+            },
             startinsert = true,
             term = {
                 position = "bot", -- Bottom terminal like VSCode
