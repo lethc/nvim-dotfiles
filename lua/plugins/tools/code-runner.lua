@@ -9,8 +9,9 @@ return {
     config = function()
         require("code_runner").setup({
             filetype = {
-                -- Python: Enhanced with proper path handling
-                python = "cd $dir && python3 $fileName",
+                -- Python: `uv run` finds the project (pyproject.toml / .venv) above the file and uses
+                -- its dependencies; outside a project it falls back to plain python3.
+                python = "cd $dir && if command -v uv >/dev/null; then uv run $fileName; else python3 $fileName; fi",
                 -- JavaScript/Node.js
                 javascript = "cd $dir && node $fileName",
                 typescript = "cd $dir && ts-node $fileName",

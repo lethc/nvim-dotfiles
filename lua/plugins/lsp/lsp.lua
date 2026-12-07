@@ -128,6 +128,29 @@ return {
                 on_attach = on_attach,
                 filetypes = { "python" },
                 root_markers = { "pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", ".git" },
+                -- Use the project's virtualenv (uv creates `.venv`) instead of the system python,
+                -- so imports of the project's dependencies resolve. An activated $VIRTUAL_ENV wins.
+                before_init = function(_, config)
+                    local candidates = {}
+                    local active = vim.env.VIRTUAL_ENV
+                    if active and active ~= "" then
+                        table.insert(candidates, active)
+                    end
+                    if config.root_dir then
+                        table.insert(candidates, config.root_dir .. "/.venv")
+                        table.insert(candidates, config.root_dir .. "/venv")
+                    end
+                    for _, venv in ipairs(candidates) do
+                        local python = venv .. "/bin/python"
+                        if vim.uv.fs_stat(python) then
+                            -- Mutate in place: the client already holds a reference to this table.
+                            config.settings = config.settings or {}
+                            config.settings.python = config.settings.python or {}
+                            config.settings.python.pythonPath = python
+                            return
+                        end
+                    end
+                end,
                 settings = {
                     python = {
                         analysis = {
