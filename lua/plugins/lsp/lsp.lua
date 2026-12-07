@@ -122,7 +122,17 @@ return {
                 },
             })
 
-            -- Pyright
+            -- ty (Astral's Python language server). Installed with `uv tool install ty`, not Mason.
+            -- It finds the project's `.venv` (or $VIRTUAL_ENV) on its own. Much faster than pyright
+            -- on projects with pandas/numpy; to go back, enable "pyright" below instead of "ty".
+            vim.lsp.config("ty", {
+                cmd = { "ty", "server" },
+                on_attach = on_attach,
+                filetypes = { "python" },
+                root_markers = { "pyproject.toml", "ty.toml", "setup.py", "setup.cfg", "requirements.txt", ".git" },
+            })
+
+            -- Pyright (kept as a fallback, not enabled)
             vim.lsp.config("pyright", {
                 cmd = { "pyright-langserver", "--stdio" },
                 on_attach = on_attach,
@@ -338,7 +348,7 @@ return {
                 "clangd",
                 "emmet_ls",
                 "ts_ls",
-                "pyright",
+                "ty", -- Python (was "pyright")
                 "lua_ls",
                 "jsonls",
                 "yamlls",
