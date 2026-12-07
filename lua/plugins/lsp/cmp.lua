@@ -167,6 +167,9 @@ return {
 		-- CONFIGURATION: cmp with rounded borders and NvChad appearance
 
 		cmp.setup({
+			-- No artificial wait before asking sources (defaults are debounce 60 ms / throttle 30 ms):
+			-- measured roughly halving the time until the menu shows, on par with blink.cmp.
+			performance = { debounce = 0, throttle = 0, fetching_timeout = 500 },
 			view = {
 				entries = {
 					follow_cursor = true,
