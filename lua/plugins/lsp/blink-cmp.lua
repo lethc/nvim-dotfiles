@@ -83,6 +83,8 @@ return {
                     border = "rounded",
                     auto_show = true,
                     draw = {
+                        -- Color the label text of LSP items with treesitter (functions, types, keywords...)
+                        treesitter = { "lsp" },
                         columns = {
                             { "kind_icon" },
                             { "label", "label_description", gap = 1 },

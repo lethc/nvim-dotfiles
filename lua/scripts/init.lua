@@ -13,6 +13,9 @@ vim.api.nvim_create_autocmd("ColorScheme", {
 })
 apply_completion_selection()
 
+-- blink.cmp menu colors (kind icons, matches, borders, selection) derived from the colorscheme
+require("config.blink-highlights").setup()
+
 -- Load keymaps after plugins are set up
 local ok_keymaps, err_keymaps = pcall(require, "config.keymaps")
 
