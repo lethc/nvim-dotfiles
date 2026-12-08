@@ -1,7 +1,8 @@
 local icons = require("config.icons")
 return {
 	"hrsh7th/nvim-cmp",
-    enabled = true,
+	-- Disabled: blink.cmp (lsp/blink-cmp.lua) is the default engine. Kept (with its cmp-* plugins) to switch back.
+    enabled = false,
 	dependencies = {
 		{
 			"L3MON4D3/LuaSnip",

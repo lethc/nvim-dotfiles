@@ -24,8 +24,14 @@ return {
         config = function()
             local crates = require("crates")
             crates.setup({
+                -- Completion through crates.nvim's in-process LSP (works with blink.cmp's lsp source).
+                -- The old nvim-cmp source is off now that nvim-cmp is disabled.
+                lsp = {
+                    enabled = true,
+                    completion = true,
+                },
                 completion = {
-                    cmp = { enabled = true },
+                    cmp = { enabled = false },
                 },
             })
             crates.show()

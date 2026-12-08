@@ -70,7 +70,7 @@ return {
 					view_search = "virtualtext", -- view for search count messages. Set to `false` to disable
 				},
 				popupmenu = {
-					enabled = true, -- enables the Noice popupmenu UI
+					enabled = false, -- blink.cmp draws its own cmdline completion menu (was enabled with backend "cmp")
 					backend = "cmp", -- backend to use to show regular cmdline completions, alternative nui
 					kind_icons = {}, -- set to `false` to disable icons
 				},
