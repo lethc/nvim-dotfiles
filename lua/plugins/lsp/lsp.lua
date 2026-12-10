@@ -132,6 +132,14 @@ return {
                 root_markers = { "pyproject.toml", "ty.toml", "setup.py", "setup.cfg", "requirements.txt", ".git" },
             })
 
+            -- ruff (Python linting and quick fixes; formatting stays in conform.nvim)
+            vim.lsp.config("ruff", {
+                cmd = { "ruff", "server" },
+                on_attach = on_attach,
+                filetypes = { "python" },
+                root_markers = { "pyproject.toml", "ruff.toml", ".ruff.toml", ".git" },
+            })
+
             -- Pyright (kept as a fallback, not enabled)
             vim.lsp.config("pyright", {
                 cmd = { "pyright-langserver", "--stdio" },
@@ -183,8 +191,9 @@ return {
                     Lua = {
                         workspace = {
                             checkThirdParty = false,
+                            -- Neovim's own API; plugin libraries are added on demand by lazydev.nvim
                             library = {
-                                vim.api.nvim_get_runtime_file("", true),
+                                vim.env.VIMRUNTIME,
                                 "/usr/share/hypr/stubs/", -- Hyprland Configuration
                             },
                         },
