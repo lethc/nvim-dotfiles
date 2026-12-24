@@ -9,7 +9,7 @@ local general = augroup("GeneralSettings", { clear = true })
 
 autocmd("FileType", {
     group = general,
-    pattern = { "qf", "help", "man", "lspinfo" },
+    pattern = { "qf", "help", "man", "lspinfo", "nvim-undotree" },
     callback = function()
         vim.keymap.set("n", "q", ":close<CR>", { buffer = true, silent = true })
     end,

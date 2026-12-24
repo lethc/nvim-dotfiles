@@ -477,7 +477,8 @@ return {
 				desc = "Set guicursor",
 			},
 
-			{ "<leader>wh", "<cmd>UndotreeToggle<CR>", desc = "Current File History" },
+			-- Builtin undo tree (Neovim 0.12+), loaded on first use
+			{ "<leader>wh", "<cmd>packadd nvim.undotree | Undotree<CR>", desc = "Current File History" },
 			{ "<leader>wm", "<cmd>MinimapToggle<CR>", desc = "MinMap" },
 			{ "<leader>wl", group = "Calendar" },
 			{ "<leader>wlc", "<cmd>Calendar<CR>", desc = "Open Calendar" },
