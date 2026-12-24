@@ -19,6 +19,9 @@ require("config.blink-highlights").setup()
 -- Telescope background distinct from the editor background, in every colorscheme
 require("config.telescope-highlights").setup()
 
+-- Keymaps for the builtin multiple cursors
+require("config.multicursor")
+
 -- Load keymaps after plugins are set up
 local ok_keymaps, err_keymaps = pcall(require, "config.keymaps")
 
