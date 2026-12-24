@@ -2,7 +2,7 @@
 -- of multiple-cursors.nvim, which this replaces.
 -- Normal-mode Q stays mapped to "close buffer" (config/keymaps.lua): these mappings are not
 -- recursive, so the Q in them is the builtin one.
--- Clear the cursors with <C-l>, bring them back with gQ.
+-- Clear the cursors with <Esc> in Normal mode (or the builtin <C-l>), bring them back with gQ.
 local map = vim.keymap.set
 
 -- Expression mapping: makes the selected text (Visual mode) or the word under the cursor the search
@@ -54,3 +54,8 @@ map({ "n", "x" }, "<leader>a", on_matches("zqngv"), { expr = true, desc = "Selec
 map("n", "<leader>A", on_matches("gvzqngv"), { expr = true, desc = "Select matches inside the last selection" })
 
 map("n", "<leader>l", "q=", { desc = "Toggle: other cursors follow motions" })
+
+map("n", "<Esc>", function()
+    vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1)
+    vim.cmd("normal! \27")
+end, { desc = "Clear multiple cursors" })
