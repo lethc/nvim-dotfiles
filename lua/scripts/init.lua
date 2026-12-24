@@ -16,6 +16,9 @@ apply_completion_selection()
 -- blink.cmp menu colors (kind icons, matches, borders, selection) derived from the colorscheme
 require("config.blink-highlights").setup()
 
+-- Telescope background distinct from the editor background, in every colorscheme
+require("config.telescope-highlights").setup()
+
 -- Load keymaps after plugins are set up
 local ok_keymaps, err_keymaps = pcall(require, "config.keymaps")
 
