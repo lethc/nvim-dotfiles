@@ -297,7 +297,33 @@ return {
 			{ "<leader>mT", "<cmd>Obsidian tomorrow<cr>", desc = "Open Tomorrow File" },
 			{ "<leader>md", "<cmd>Obsidian dailies<CR>", desc = "Dailies" },
 			{ "<leader>me", "<cmd>Obsidian template<CR>", desc = "Template" },
-			{ "<leader>mf", "<cmd>Obsidian backlinks<CR>", desc = "find References" },
+			{
+				"<leader>mf",
+				function()
+					-- One row per line: marksman and obsidian-ls both answer on links
+					local seen, make_entry = {}, require("telescope.make_entry").gen_from_quickfix()
+					local per_file = {}
+					require("telescope.builtin").lsp_references({
+						include_declaration = false,
+						entry_maker = function(item)
+							local key = item.filename .. ":" .. item.lnum
+							if not seen[key] then
+								seen[key] = true
+								per_file[item.filename] = (per_file[item.filename] or 0) + 1
+								local name = vim.fs.basename(item.filename)
+								local entry = make_entry(item)
+								entry.ordinal = name
+								-- Only the file name, plus the line when a file has several references
+								entry.display = function()
+									return per_file[item.filename] > 1 and name .. ":" .. item.lnum or name
+								end
+								return entry
+							end
+						end,
+					})
+				end,
+				desc = "find References",
+			},
 			{ "<leader>mi", "<cmd>Obsidian links<CR>", desc = "List Link" },
 			{ "<leader>mM", "<cmd>Markview<CR>", desc = "Enable Markview" },
 			{ "<leader>mm", group = "  More Markdown" },
