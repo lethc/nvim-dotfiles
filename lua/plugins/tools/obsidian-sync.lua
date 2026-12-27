@@ -10,7 +10,7 @@
 -- Where it lives: lazy uses the local checkout in dev.path (see init.lua) when it exists, so edits there apply
 -- on restart; otherwise it clones the repository into its own plugin folder (stdpath("data")/lazy).
 -- Commands: :ObsidianSync status|on|off|now|autosave,  :TickTick [create|bind|complete|pull|open|token|status],
---           :Flashcards [generate|provider|model|random|anki|settings|key|endpoint|status], :Relations, :Diagram
+--           :Flashcards [generate|review|deck|provider|model|random|settings|key|endpoint|status], :Relations, :Diagram
 return {
   "lethc/obsidian-sync.nvim",
   dev = true,
