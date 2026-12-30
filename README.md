@@ -8,5 +8,11 @@ My personal neovim dotfiles.
 git clone <repo-url> ~/.config/nvim
 ```
 
-![image](https://github.com/user-attachments/assets/891bb518-b753-47fa-bbee-6948cfb57593)
+![Lua file with folds, breadcrumbs and the status line](assets/editor.png)
+
+| Completion | Live grep |
+|---|---|
+| ![blink.cmp menu listing Neovim API functions](assets/completion.png) | ![Telescope live grep with preview](assets/search.png) |
+
+![Diffview comparing two versions of a file side by side](assets/diff.png)
 
