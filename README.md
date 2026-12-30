@@ -5,7 +5,7 @@ My personal neovim dotfiles.
 ## Installation
 
 ```bash
-git clone <repo-url> ~/.config/nvim
+git clone https://github.com/lethc/nvim-dotfiles.git ~/.config/nvim
 ```
 
 ![Lua file with folds, breadcrumbs and the status line](assets/editor.png)
